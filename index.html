@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livada — gestiune</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#37784c" />
+    <meta name="description" content="Sistem de management pentru livezi - parcele, lucrări, recoltă, meteo și financiar" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigare">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 20c-1.9-2.1-3.4-4.4-3.4-7.1 0-2.1 1.2-4 3.4-5.9 2.2 1.9 3.4 3.8 3.4 5.9 0 2.7-1.5 5-3.4 7.1Z" />
+              <path d="M12 7.2c-.1-2.8 1.2-4.4 4.5-4.9.3 3.5-1.3 4.7-4.5 4.9Z" />
+              <path d="M12.1 7.2c-2.7-.2-4.3-1.3-4.7-4.2 3 .1 4.5 1.5 4.7 4.2Z" />
+            </svg>
+          </div>
+          <div>
+            <strong>Livada</strong>
+            <span>Gestiune lucrări</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Secțiuni">
+          <button class="nav-item active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z" />
+            </svg>
+            Azi
+          </button>
+          <button class="nav-item" type="button" data-view="parcels">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v16H4V4Zm2 2v5h5V6H6Zm7 0v5h5V6h-5ZM6 13v5h5v-5H6Zm7 0v5h5v-5h-5Z" />
+            </svg>
+            Parcele
+          </button>
+          <button class="nav-item" type="button" data-view="works">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.7 5.3 16.1 4 20 7.9l-1.3 1.4-4-4ZM4 16.8l8.9-8.9 3.2 3.2L7.2 20H4v-3.2Z" />
+            </svg>
+            Lucrări
+          </button>
+          <button class="nav-item" type="button" data-view="harvest">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21c-2.9-1.9-6-5.3-6-9.5C6 7.9 8.7 5 12 5s6 2.9 6 6.5c0 4.2-3.1 7.6-6 9.5Zm0-2.5c1.9-1.5 4-4 4-7 0-2.5-1.8-4.5-4-4.5s-4 2-4 4.5c0 3 2.1 5.5 4 7ZM11 3h2v3h-2V3Z" />
+            </svg>
+            Recoltă
+          </button>
+          <button class="nav-item" type="button" data-view="inventory">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7 12 3l8 4v10l-8 4-8-4V7Zm2.4.6L12 10.4l5.6-2.8L12 4.8 6.4 7.6ZM6 9.2v6.6l5 2.5v-6.6L6 9.2Zm7 9.1 5-2.5V9.2l-5 2.5v6.6Z" />
+            </svg>
+            Stocuri
+          </button>
+          <button class="nav-item" type="button" data-view="weather">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.5 18C3.5 18 2 16.3 2 14.1c0-2 1.5-3.7 3.5-3.9C6.3 7.2 8.8 5 12 5c3.5 0 6.4 2.6 6.8 6 2 .4 3.2 1.8 3.2 3.6 0 2-1.6 3.4-4.2 3.4H6.5Zm0-2h11.3c1.4 0 2.2-.6 2.2-1.5 0-1-.8-1.6-2.3-1.7l-.8-.1-.1-.8C16.5 9.1 14.5 7 12 7c-2.6 0-4.5 1.9-4.8 4.7l-.1.8H6.2c-1.3 0-2.2.7-2.2 1.7C4 15.3 4.8 16 6.5 16Z" />
+            </svg>
+            Meteo
+          </button>
+          <button class="nav-item" type="button" data-view="finance">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4V5Zm2 2v2h12V7H6Zm0 4v6h12v-6H6Zm2 1h3v2H8v-2Zm5 0h3v2h-3v-2Z" />
+            </svg>
+            Financiar
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncStatus">Salvare locală</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel">Sezon curent</p>
+            <h1 id="viewTitle">Azi în livadă</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" id="themeButton" title="Temă întunecată" aria-label="Comută pe temă întunecată">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.03-.92-.1-1.36a5.39 5.39 0 0 1-7.54-7.54C12.92 3.03 12.46 3 12 3Z" />
+              </svg>
+            </button>
+            <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+            <button class="icon-button" type="button" id="importBackupButton" title="Importă backup" aria-label="Importă backup din fișier">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 3h2v9.6l2.3-2.3 1.4 1.4L12 16.4 7.3 11.7l1.4-1.4 2.3 2.3V3ZM5 18h14v2H5v-2Z" />
+              </svg>
+            </button>
+            <button class="icon-button" type="button" id="exportBackupButton" title="Descarcă backup" aria-label="Descarcă backup cu toate datele">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 3v9.6l2.3-2.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 2.3 2.3V3h2ZM5 18h14v2H5v-2Z" transform="rotate(180 12 11.5)" />
+                <path d="M5 18h14v2H5z" />
+              </svg>
+            </button>
+            <button class="icon-button" type="button" id="seedDemoButton" title="Reîncarcă date demo" aria-label="Reîncarcă date demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5V2L7.5 6.5 12 11V8c2.2 0 4 1.8 4 4 0 .7-.2 1.4-.5 2l2.2 2.2c.8-1.2 1.3-2.6 1.3-4.2 0-3.9-3.1-7-7-7Zm-4 7c0-.7.2-1.4.5-2L6.3 7.8C5.5 9 5 10.4 5 12c0 3.9 3.1 7 7 7v3l4.5-4.5L12 13v3c-2.2 0-4-1.8-4-4Z" />
+              </svg>
+            </button>
+            <button class="primary-button" type="button" id="quickAddButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+              </svg>
+              Lucrare
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="overviewView" aria-labelledby="viewTitle">
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="overview-layout">
+            <section class="panel map-panel" aria-labelledby="mapTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Hartă</p>
+                  <h2 id="mapTitle">Starea parcelelor</h2>
+                </div>
+                <select id="mapFocus" aria-label="Filtru hartă">
+                  <option value="all">Toate parcelele</option>
+                  <option value="needsWork">Cu lucrări active</option>
+                  <option value="healthy">Fără restanțe</option>
+                </select>
+              </div>
+              <canvas id="orchardCanvas" width="900" height="520" aria-label="Hartă vizuală a livezii"></canvas>
+              <div class="legend" id="mapLegend"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="urgentTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Priorități</p>
+                  <h2 id="urgentTitle">Lucrări apropiate</h2>
+                </div>
+                <button class="ghost-button" type="button" data-view-link="works">Vezi toate</button>
+              </div>
+              <div class="task-list compact" id="urgentTasks"></div>
+            </section>
+          </div>
+
+          <section class="panel" aria-labelledby="seasonTitle">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Plan</p>
+                <h2 id="seasonTitle">Calendarul lunii</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="Filtru calendar">
+                <button class="active" type="button" data-calendar-filter="all">Tot</button>
+                <button type="button" data-calendar-filter="treatment">Tratamente</button>
+                <button type="button" data-calendar-filter="harvest">Recoltă</button>
+              </div>
+            </div>
+            <div class="calendar-strip" id="calendarStrip"></div>
+          </section>
+        </section>
+
+        <section class="view" id="parcelsView" aria-labelledby="parcelsTitle">
+          <div class="view-layout">
+            <section class="panel" aria-labelledby="parcelsTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Registru</p>
+                  <h2 id="parcelsTitle">Parcelele livezii</h2>
+                </div>
+                <div class="toolbar">
+                  <input id="parcelSearch" type="search" placeholder="Caută soi sau parcelă" aria-label="Caută parcelă" />
+                  <select id="parcelSpeciesFilter" aria-label="Filtru specie">
+                    <option value="all">Toate speciile</option>
+                  </select>
+                </div>
+              </div>
+              <div class="parcel-grid" id="parcelGrid"></div>
+              <section class="parcel-designer hidden" id="parcelDesigner" aria-labelledby="parcelDesignerTitle">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Plan plantare</p>
+                    <h2 id="parcelDesignerTitle">Model parcelă</h2>
+                  </div>
+                  <button class="ghost-button" type="button" id="parcelDesignerCloseButton">Închide</button>
+                </div>
+
+                <form id="parcelLayoutForm" class="layout-controls">
+                  <label>
+                    Rânduri
+                    <input name="rows" type="number" min="1" max="80" step="1" required placeholder="12" />
+                  </label>
+                  <label>
+                    Plante pe rând
+                    <input name="plantsPerRow" type="number" min="1" max="200" step="1" required placeholder="45" />
+                  </label>
+                  <label>
+                    Soi implicit
+                    <input name="defaultVariety" placeholder="Ex. Golden" />
+                  </label>
+                  <button class="primary-button" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 4h16v16H4V4Zm2 2v5h5V6H6Zm7 0v5h5V6h-5ZM6 13v5h5v-5H6Zm7 0v5h5v-5h-5Z" />
+                    </svg>
+                    Generează plan
+                  </button>
+                </form>
+
+                <div class="plant-toolbar">
+                  <label>
+                    Soi activ
+                    <input id="activePlantVariety" list="parcelVarietyOptions" placeholder="Scrie soiul, apoi click pe plante" />
+                  </label>
+                  <label>
+                    Culoare
+                    <input id="activePlantColor" type="color" value="#37784c" />
+                  </label>
+                  <datalist id="parcelVarietyOptions"></datalist>
+                  <button class="ghost-button" type="button" id="fillEmptyPlantsButton">Completează goale</button>
+                  <button class="ghost-button" type="button" id="clearPlantVarietyButton">Șterge soi activ</button>
+                </div>
+
+                <section class="plant-editor hidden" id="plantEditor" aria-labelledby="plantEditorTitle">
+                  <div>
+                    <p class="eyebrow">Plantă selectată</p>
+                    <h3 id="plantEditorTitle">Alege o plantă</h3>
+                  </div>
+                  <form id="plantEditForm" class="plant-edit-form">
+                    <label>
+                      Soi
+                      <input name="variety" list="parcelVarietyOptions" placeholder="Ex. Golden" />
+                    </label>
+                    <label>
+                      Culoare
+                      <input name="color" type="color" value="#37784c" />
+                    </label>
+                    <label class="span-2">
+                      Observații
+                      <textarea name="notes" rows="2" placeholder="Ex. altoi, pom lipsă, portaltoi"></textarea>
+                    </label>
+                    <div class="form-actions span-2">
+                      <button class="ghost-button" type="button" id="clearSelectedPlantButton">Golește planta</button>
+                      <button class="primary-button" type="submit">Salvează planta</button>
+                    </div>
+                  </form>
+                </section>
+
+                <div class="plant-summary" id="plantSummary"></div>
+                <div class="plant-legend" id="plantLegend"></div>
+                <div class="plant-grid-wrap">
+                  <div class="plant-grid" id="plantGrid"></div>
+                </div>
+              </section>
+            </section>
+
+            <section class="panel form-panel" aria-labelledby="parcelFormTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Adăugare</p>
+                  <h2 id="parcelFormTitle">Parcelă nouă</h2>
+                </div>
+              </div>
+              <form id="parcelForm" class="form-grid">
+                <label>
+                  Nume
+                  <input name="name" required placeholder="Ex. P4 Nord" />
+                </label>
+                <label>
+                  Specie
+                  <input name="species" required placeholder="Ex. Măr" />
+                </label>
+                <label>
+                  Soi
+                  <input name="variety" required placeholder="Ex. Golden" />
+                </label>
+                <label>
+                  Suprafață ha
+                  <input name="area" required type="number" min="0.1" step="0.1" placeholder="1.2" />
+                </label>
+                <label>
+                  Arbori
+                  <input name="trees" required type="number" min="1" step="1" placeholder="420" />
+                </label>
+                <label>
+                  An plantare
+                  <input name="year" required type="number" min="1950" max="2035" step="1" placeholder="2018" />
+                </label>
+                <label>
+                  Latitudine
+                  <input name="latitude" type="number" min="-90" max="90" step="0.000001" placeholder="44.426800" />
+                </label>
+                <label>
+                  Longitudine
+                  <input name="longitude" type="number" min="-180" max="180" step="0.000001" placeholder="26.102500" />
+                </label>
+                <label class="span-2">
+                  Observații
+                  <textarea name="notes" rows="3" placeholder="Irigare, sol, probleme observate"></textarea>
+                </label>
+                <div class="form-actions span-2">
+                  <button class="ghost-button hidden" type="button" id="parcelCancelEditButton">Renunță</button>
+                  <button class="primary-button" type="submit" id="parcelSubmitButton">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+                  </svg>
+                    <span id="parcelSubmitLabel">Adaugă parcelă</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="worksView" aria-labelledby="worksTitle">
+          <div class="view-layout">
+            <section class="panel" aria-labelledby="worksTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Operațiuni</p>
+                  <h2 id="worksTitle">Lucrări și tratamente</h2>
+                </div>
+                <div class="toolbar">
+                  <select id="taskStatusFilter" aria-label="Filtru stare">
+                    <option value="active">Active</option>
+                    <option value="all">Toate</option>
+                    <option value="done">Finalizate</option>
+                  </select>
+                  <select id="taskTypeFilter" aria-label="Filtru tip">
+                    <option value="all">Toate tipurile</option>
+                    <option value="treatment">Tratament</option>
+                    <option value="irrigation">Irigare</option>
+                    <option value="pruning">Tăiere</option>
+                    <option value="soil">Sol</option>
+                    <option value="harvest">Recoltă</option>
+                    <option value="other">Altceva</option>
+                  </select>
+                </div>
+              </div>
+              <div class="task-list" id="taskList"></div>
+            </section>
+
+            <section class="panel form-panel" aria-labelledby="taskFormTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Programare</p>
+                  <h2 id="taskFormTitle">Lucrare nouă</h2>
+                </div>
+              </div>
+              <form id="taskForm" class="form-grid">
+                <label class="span-2">
+                  Titlu
+                  <input name="title" required placeholder="Ex. Tratament rapăn" />
+                </label>
+                <label>
+                  Parcelă
+                  <select name="parcelId" required id="taskParcelSelect"></select>
+                </label>
+                <label>
+                  Tip
+                  <select name="type" required>
+                    <option value="treatment">Tratament</option>
+                    <option value="irrigation">Irigare</option>
+                    <option value="pruning">Tăiere</option>
+                    <option value="soil">Sol</option>
+                    <option value="harvest">Recoltă</option>
+                    <option value="other">Altceva</option>
+                  </select>
+                </label>
+                <label>
+                  Data
+                  <input name="dueDate" required type="date" />
+                </label>
+                <label>
+                  Prioritate
+                  <select name="priority" required>
+                    <option value="high">Ridicată</option>
+                    <option value="medium">Medie</option>
+                    <option value="low">Scăzută</option>
+                  </select>
+                </label>
+                <label>
+                  Cost total lei
+                  <input name="cost" type="number" min="0" step="0.01" placeholder="450" />
+                </label>
+                <label class="span-2">
+                  Detalii
+                  <textarea name="details" rows="3" placeholder="Produs, doză, echipă, cantitate apă"></textarea>
+                </label>
+                <button class="primary-button span-2" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5h2v6h6v2h-6V5Z" />
+                  </svg>
+                  Salvează lucrare
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="harvestView" aria-labelledby="harvestTitle">
+          <div class="view-layout">
+            <section class="panel" aria-labelledby="harvestTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Producție</p>
+                  <h2 id="harvestTitle">Recoltă pe loturi</h2>
+                </div>
+                <div class="toolbar">
+                  <select id="harvestYearFilter" aria-label="Filtru an recoltă"></select>
+                  <button class="ghost-button" type="button" id="exportHarvestCsvButton" title="Exportă CSV">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13 3v9.6l2.3-2.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 2.3 2.3V3h2ZM5 18h14v2H5v-2Z" />
+                    </svg>
+                    CSV
+                  </button>
+                  <button class="ghost-button" type="button" id="exportHarvestPdfButton" title="Exportă PDF">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13 3v9.6l2.3-2.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 2.3 2.3V3h2ZM5 18h14v2H5v-2Z" />
+                    </svg>
+                    PDF
+                  </button>
+                </div>
+              </div>
+              <div class="harvest-summary" id="harvestSummary"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Parcelă</th>
+                      <th>Cantitate</th>
+                      <th>Calitate</th>
+                      <th>Destinație</th>
+                      <th>Valoare</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="harvestTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel form-panel" aria-labelledby="harvestFormTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Înregistrare</p>
+                  <h2 id="harvestFormTitle">Lot recoltat</h2>
+                </div>
+              </div>
+              <form id="harvestForm" class="form-grid">
+                <label>
+                  Data
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Parcelă
+                  <select name="parcelId" required id="harvestParcelSelect"></select>
+                </label>
+                <label>
+                  Kg
+                  <input name="kg" type="number" min="1" step="1" required placeholder="1200" />
+                </label>
+                <label>
+                  Calitate
+                  <select name="grade" required>
+                    <option value="Extra">Extra</option>
+                    <option value="Clasa I">Clasa I</option>
+                    <option value="Industrial">Industrial</option>
+                  </select>
+                </label>
+                <label>
+                  Preț lei/kg
+                  <input name="pricePerKg" type="number" min="0" step="0.01" placeholder="2.80" />
+                </label>
+                <label class="span-2">
+                  Destinație
+                  <input name="destination" required placeholder="Depozit, client, procesare" />
+                </label>
+                <button class="primary-button span-2" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+                  </svg>
+                  Adaugă lot
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="inventoryView" aria-labelledby="inventoryTitle">
+          <div class="view-layout">
+            <section class="panel" aria-labelledby="inventoryTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Magazie</p>
+                  <h2 id="inventoryTitle">Stocuri și consumabile</h2>
+                </div>
+                <div class="toolbar">
+                  <select id="inventoryCategoryFilter" aria-label="Filtru categorie">
+                    <option value="all">Toate categoriile</option>
+                    <option value="treatment">Tratamente</option>
+                    <option value="fertilizer">Fertilizare</option>
+                    <option value="fuel">Combustibil</option>
+                    <option value="packaging">Ambalaje</option>
+                    <option value="other">Diverse</option>
+                  </select>
+                </div>
+              </div>
+              <div class="inventory-grid" id="inventoryGrid"></div>
+            </section>
+
+            <section class="panel form-panel" aria-labelledby="inventoryFormTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Actualizare</p>
+                  <h2 id="inventoryFormTitle">Articol nou</h2>
+                </div>
+              </div>
+              <form id="inventoryForm" class="form-grid">
+                <label class="span-2">
+                  Denumire
+                  <input name="name" required placeholder="Ex. Fungicid X" />
+                </label>
+                <label>
+                  Categorie
+                  <select name="category" required>
+                    <option value="treatment">Tratamente</option>
+                    <option value="fertilizer">Fertilizare</option>
+                    <option value="fuel">Combustibil</option>
+                    <option value="packaging">Ambalaje</option>
+                    <option value="other">Diverse</option>
+                  </select>
+                </label>
+                <label>
+                  Cantitate
+                  <input name="quantity" type="number" min="0" step="0.1" required placeholder="24" />
+                </label>
+                <label>
+                  Preț unitar lei
+                  <input name="unitPrice" type="number" min="0" step="0.01" placeholder="35" />
+                </label>
+                <label>
+                  Unitate
+                  <input name="unit" required placeholder="L, kg, buc." />
+                </label>
+                <label>
+                  Prag minim
+                  <input name="minimum" type="number" min="0" step="0.1" required placeholder="5" />
+                </label>
+                <button class="primary-button span-2" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+                  </svg>
+                  Adaugă articol
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="weatherView" aria-labelledby="weatherTitle">
+          <div class="weather-layout">
+            <section class="panel" aria-labelledby="weatherTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Microclimat</p>
+                  <h2 id="weatherTitle">Meteo livadă</h2>
+                </div>
+                <button class="primary-button" type="button" id="weatherRefreshButton">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5V2L7.5 6.5 12 11V8c2.2 0 4 1.8 4 4 0 .7-.2 1.4-.5 2l2.2 2.2c.8-1.2 1.3-2.6 1.3-4.2 0-3.9-3.1-7-7-7Zm-4 7c0-.7.2-1.4.5-2L6.3 7.8C5.5 9 5 10.4 5 12c0 3.9 3.1 7 7 7v3l4.5-4.5L12 13v3c-2.2 0-4-1.8-4-4Z" />
+                  </svg>
+                  Actualizează
+                </button>
+              </div>
+
+              <div class="weather-status" id="weatherStatus"></div>
+              <div class="weather-metrics" id="weatherMetrics"></div>
+              <div class="weather-alerts" id="weatherAlerts"></div>
+
+              <section class="weather-chart-panel" aria-labelledby="weatherChartTitle">
+                <div class="section-head compact-head">
+                  <div>
+                    <p class="eyebrow">Grafice</p>
+                    <h2 id="weatherChartTitle">Evoluție pe interval</h2>
+                  </div>
+                  <label class="compact-control">
+                    Date
+                    <select id="weatherChartSource" aria-label="Tip date grafic">
+                      <option value="forecast">Doar prognoză</option>
+                      <option value="history">Doar citiri</option>
+                      <option value="all">Citiri + prognoză</option>
+                      <option value="auto">Automat</option>
+                    </select>
+                  </label>
+                  <label class="compact-control">
+                    Interval
+                    <select id="weatherChartInterval" aria-label="Interval grafic">
+                      <option value="1">24 ore</option>
+                      <option value="3">3 zile</option>
+                      <option value="7">7 zile</option>
+                      <option value="14">14 zile</option>
+                      <option value="30">30 zile</option>
+                      <option value="custom">Personalizat</option>
+                    </select>
+                  </label>
+                  <label class="compact-control">
+                    Prognoză
+                    <select id="weatherForecastHorizon" aria-label="Orizont prognoză">
+                      <option value="1">24 ore</option>
+                      <option value="3">3 zile</option>
+                      <option value="7">7 zile</option>
+                      <option value="14">14 zile</option>
+                      <option value="16">16 zile</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="chart-range" id="weatherCustomRange">
+                  <label>
+                    De la
+                    <input id="weatherChartStart" type="datetime-local" />
+                  </label>
+                  <label>
+                    Până la
+                    <input id="weatherChartEnd" type="datetime-local" />
+                  </label>
+                </div>
+                <div class="chart-series" id="weatherChartSeries" aria-label="Serii meteo">
+                  <label><input type="checkbox" value="temperature" checked /> Temperatură</label>
+                  <label><input type="checkbox" value="humidity" checked /> Umiditate aer</label>
+                  <label><input type="checkbox" value="leafWetness" /> Umiditate frunză</label>
+                  <label><input type="checkbox" value="rain" checked /> Ploaie</label>
+                  <label><input type="checkbox" value="soilMoisture" /> Umiditate sol</label>
+                </div>
+                <canvas id="weatherChart" width="960" height="360" aria-label="Grafic meteo cu linii"></canvas>
+                <div class="chart-legend" id="weatherChartLegend"></div>
+                <div class="chart-message" id="weatherChartMessage"></div>
+              </section>
+
+              <div class="section-head compact-head">
+                <div>
+                  <p class="eyebrow">Următoarele ore</p>
+                  <h2>Prognoză scurtă</h2>
+                </div>
+              </div>
+              <div class="forecast-strip" id="weatherForecast"></div>
+            </section>
+
+            <section class="panel form-panel" aria-labelledby="weatherSettingsTitle">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Sursă</p>
+                  <h2 id="weatherSettingsTitle">Date meteo</h2>
+                </div>
+              </div>
+
+              <form id="weatherSettingsForm" class="form-grid">
+                <label class="span-2">
+                  Mod
+                  <select name="mode" id="weatherSourceMode" required>
+                    <option value="openMeteo">Furnizor public</option>
+                    <option value="customStation">Stație proprie URL</option>
+                    <option value="manual">Stație proprie manuală</option>
+                  </select>
+                </label>
+                <label class="span-2">
+                  Nume locație
+                  <input name="locationName" required placeholder="Ex. Livada Nord" />
+                </label>
+                <label>
+                  Latitudine
+                  <input name="latitude" type="number" step="0.000001" placeholder="44.4268" />
+                </label>
+                <label>
+                  Longitudine
+                  <input name="longitude" type="number" step="0.000001" placeholder="26.1025" />
+                </label>
+                <label class="span-2">
+                  URL stație proprie
+                  <input name="stationUrl" type="url" placeholder="https://exemplu.ro/meteo.json" />
+                </label>
+                <button class="primary-button span-2" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 13h4v6h6v-6h4L12 5l-7 8Z" />
+                  </svg>
+                  Salvează și citește
+                </button>
+              </form>
+
+              <div class="split-line"></div>
+
+              <form id="weatherManualForm" class="form-grid">
+                <label class="span-2">
+                  Moment citire
+                  <input name="observedAt" type="datetime-local" required />
+                </label>
+                <label>
+                  Temperatură °C
+                  <input name="temperature" type="number" step="0.1" required placeholder="18.5" />
+                </label>
+                <label>
+                  Umiditate %
+                  <input name="humidity" type="number" min="0" max="100" step="1" required placeholder="72" />
+                </label>
+                <label>
+                  Vânt km/h
+                  <input name="wind" type="number" min="0" step="0.1" required placeholder="8" />
+                </label>
+                <label>
+                  Ploaie 24h mm
+                  <input name="rain24h" type="number" min="0" step="0.1" required placeholder="1.2" />
+                </label>
+                <label>
+                  Umiditate sol %
+                  <input name="soilMoisture" type="number" min="0" max="100" step="1" placeholder="34" />
+                </label>
+                <label>
+                  Umezire frunză %
+                  <input name="leafWetness" type="number" min="0" max="100" step="1" placeholder="45" />
+                </label>
+                <button class="primary-button span-2" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+                  </svg>
+                  Adaugă citire
+                </button>
+              </form>
+
+              <div class="reading-list" id="weatherReadings"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="financeView" aria-labelledby="financeTitle">
+          <section class="panel" aria-labelledby="financeTitle">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Centralizare</p>
+                <h2 id="financeTitle">Financiar</h2>
+              </div>
+              <div class="toolbar">
+                <select id="financeYearFilter" aria-label="Filtru an financiar"></select>
+                <select id="financeTypeFilter" aria-label="Filtru tip financiar">
+                  <option value="all">Toate</option>
+                  <option value="income">Venituri</option>
+                  <option value="expense">Cheltuieli</option>
+                </select>
+                <button class="ghost-button" type="button" id="exportFinanceCsvButton" title="Exportă CSV">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13 3v9.6l2.3-2.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 2.3 2.3V3h2ZM5 18h14v2H5v-2Z" />
+                  </svg>
+                  CSV
+                </button>
+                <button class="ghost-button" type="button" id="exportFinancePdfButton" title="Exportă PDF">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13 3v9.6l2.3-2.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 2.3 2.3V3h2ZM5 18h14v2H5v-2Z" />
+                  </svg>
+                  PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="finance-summary" id="financeSummary"></div>
+            <div class="finance-breakdown" id="financeBreakdown"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Tip</th>
+                    <th>Sursă</th>
+                    <th>Parcelă</th>
+                    <th>Detalii</th>
+                    <th>Valoare</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scripts for Improvement 1: PWA -->
+    <script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+    <!-- Scripts for Improvement 4: PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Scripts for Improvement 5: Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <script src="app.js"></script>
+  </body>
+</html>
